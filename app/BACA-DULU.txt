@@ -1,0 +1,22 @@
+BENGAKBENGOK (LOKACITA GAMES) - cara menjalankan di PC booth
+
+1. Klik dua kali MULAI-BOOTH.bat. Ini membuka server lokal lalu Chrome layar penuh (kiosk).
+   Butuh Node.js atau Python di PC itu. Tanpa keduanya, instal salah satu (tidak butuh internet saat main).
+2. Pertama kali: Chrome meminta izin mikrofon. Pilih Izinkan. Setelahnya diingat.
+3. Tombol di keyboard:
+   Spasi atau Enter  = mulai putaran
+   O                 = panel operator (pilih mikrofon, kalibrasi, tagar, durasi)
+   F                 = layar penuh
+   Alt+F4            = keluar
+4. Sebelum dibuka ke tamu: tekan O, pilih mikrofon yang benar, klik "Ukur lantai" (hening),
+   lalu "Ukur puncak" (teriak sekeras mungkin), lalu "Kalibrasi tepukan" (tepuk 4x).
+   Ulangi kalau lokasi booth atau mikrofon berubah.
+5. Kalau tepukan sering salah baca, hilangkan centang "Pemicu tepuk 2x" di panel. Mulai lewat Spasi/Enter atau tombol MULAI.
+6. Uji tanpa mikrofon: buka http://localhost:8765/#demo-result-73 (juga #demo-shout-68, #demo-ready, #demo-lock-100).
+   Uji pemicu tepuk sintetis: http://localhost:8765/#selftest (hasil di judul tab).
+
+SKALA SUARA (lebih susah)
+- Angka 0-100 memakai skala bertingkat: makin tinggi pita, makin banyak dB yang dibutuhkan. Di layar teriak ada tanda 25, 50, 75 di sisi meter.
+- Pengaturan di config.js: bandFractions, floorOffsetDb, ceilOffsetDb. Lebih susah lagi: naikkan angka bandFractions dan ceilOffsetDb. Lebih mudah: turunkan.
+- Teriakan terbaik saat "Ukur puncak" kira-kira jadi 90, bukan 100. Angka 100 butuh lebih keras dari itu.
+- Tes tampilan tanpa mikrofon: #demo-result-73, #demo-shout-64, #demo-ready, #demo-lock-100.

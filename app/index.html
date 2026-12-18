@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>BengakBengok</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:'Fredoka';src:url('fonts/Fredoka.ttf');font-weight:300 700}
+@font-face{font-family:'Nunito';src:url('fonts/Nunito.ttf');font-weight:200 1000}
+html,body{margin:0;height:100%;background:#021a44;overflow:hidden;cursor:none}
+body.op{cursor:auto}
+canvas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#0877F5}
+#op{display:none;position:fixed;left:12px;top:12px;width:340px;max-height:calc(100vh - 24px);overflow:auto;background:#FFF7E7;color:#21120F;font:600 13px Nunito,sans-serif;padding:12px 14px;border:3px solid #21120F;border-radius:14px;z-index:9}
+#op h2{font:700 16px Fredoka,sans-serif;margin:0 0 8px}
+#op label{display:block;margin:8px 0 2px}
+#op select,#op input[type=text],#op input[type=number]{width:100%;box-sizing:border-box;font:inherit;padding:4px}
+#op button{font:700 13px Fredoka,sans-serif;background:#FFDA00;border:2px solid #21120F;border-radius:10px;padding:6px 10px;margin:6px 6px 0 0;cursor:pointer;color:#21120F}
+#op .row{display:flex;gap:8px}
+#op .bar{height:14px;background:#073B92;border-radius:7px;overflow:hidden;margin-top:4px}
+#op .bar i{display:block;height:100%;background:#FFDA00;width:0}
+#op .warn{color:#B00020;font-weight:800;margin-top:6px}
+#op small{display:block;opacity:.75;margin-top:6px;font-weight:600}
+#op kbd{background:#fff;border:1px solid #21120F;border-radius:4px;padding:0 4px}
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div id="op">
+  <h2>Operator <small style="display:inline">(O tutup)</small></h2>
+  <label>Mikrofon</label><select id="dev"></select>
+  <div id="devinfo"></div>
+  <label>Level langsung: <span id="lv">-</span></label><div class="bar"><i id="lvbar"></i></div>
+  <div class="row">
+    <div><label>Lantai (dBFS)</label><input id="floor" type="number" step="1"></div>
+    <div><label>Puncak (dBFS)</label><input id="ceil" type="number" step="1"></div>
+  </div>
+  <button id="calFloor">Ukur lantai (3 dtk hening)</button>
+  <button id="calCeil">Ukur puncak (5 dtk teriak)</button>
+  <div id="calmsg"></div>
+  <label><input type="checkbox" id="clapOn"> Pemicu tepuk 2x aktif (matikan = tombol saja)</label>
+  <label>Sensitivitas tepukan (ambang dBFS: lebih kecil = lebih peka)</label>
+  <input id="clapDb" type="number" step="1">
+  <button id="calClap">Kalibrasi tepukan (tepuk 4x)</button>
+  <label>Tagar di layar hasil</label><input id="tag" type="text" placeholder="#">
+  <label>Durasi teriak (detik)</label><input id="dur" type="number" min="2" max="15">
+  <div id="warn" class="warn"></div>
+  <button id="fs">Layar penuh (F)</button>
+  <button id="clr">Hapus skor hari ini</button>
+  <small>Spasi / Enter = mulai putaran. O = panel ini. F = layar penuh.</small>
+  <small id="clapdbg"></small>
+</div>
+<script src="config.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
